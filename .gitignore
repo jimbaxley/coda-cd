@@ -1,0 +1,9 @@
+node_modules
+.coda-pack.json
+.coda.json
+.coda-credentials.json
+.npmrc
+.env
+.env.*
+dist
+.npm-cache

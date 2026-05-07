@@ -1,0 +1,18 @@
+{
+  "name": "campaign-deputy-coda-pack",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Coda Pack for Campaign Deputy",
+  "scripts": {
+    "build": "coda build pack.ts",
+    "validate": "coda validate pack.ts",
+    "auth:campaign-deputy": "coda auth pack.ts",
+    "whoami": "coda whoami"
+  },
+  "dependencies": {
+    "@codahq/packs-sdk": "^1.13.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

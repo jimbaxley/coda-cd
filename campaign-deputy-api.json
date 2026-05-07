@@ -1,0 +1,2400 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Campaign Deputy API",
+    "description": "API reference for Campaign Deputy. Sandbox accounts are available for integration partners. Contact our support team for more information.",
+    "termsOfService": "https://www.campaigndeputy.com/terms-of-service/",
+    "contact": {
+      "name": "Joshua Bartley",
+      "url": "https://help.campaigndeputy.com/",
+      "email": "support@campaigndeputy.com"
+    },
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/email/campaigns": {
+      "get": {
+        "tags": [
+          "Campaign"
+        ],
+        "summary": "Returns a list of Campaigns",
+        "description": "This will return all campaigns, sent, and not yet sent. Default sort order is by the created on date. Default page size is 25.",
+        "parameters": [
+          {
+            "name": "lastEvaluatedKey",
+            "in": "query",
+            "description": "Provided to page results",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignListItemListResponseContainer"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignListItemListResponseContainer"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignListItemListResponseContainer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/email/campaign/{uniqueId}": {
+      "get": {
+        "tags": [
+          "Campaign"
+        ],
+        "summary": "Returns a Campaign by it's ID",
+        "description": "This campaign objects will list the details for the campaign with the main template with the Main Template object. In the case of an AB test, Variants will be listed in the variant object.",
+        "parameters": [
+          {
+            "name": "uniqueId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignDetailItemItemResponseContainer"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignDetailItemItemResponseContainer"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignDetailItemItemResponseContainer"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/email/campaign/{uniqueId}/statistics": {
+      "get": {
+        "tags": [
+          "Campaign"
+        ],
+        "summary": "Returns campaign statistics.",
+        "description": "This data should be assumed to be from a cached source and updated on an interval. We may limit this request in the future to a lower request per a second if needed.",
+        "parameters": [
+          {
+            "name": "uniqueId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignEmailSentStatisticsItemResponseContainer"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignEmailSentStatisticsItemResponseContainer"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignEmailSentStatisticsItemResponseContainer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/email/campaign/{uniqueId}/events/{eventType}": {
+      "get": {
+        "tags": [
+          "Campaign"
+        ],
+        "summary": "Returns campaign statistics.",
+        "description": "This data should be assumed to be from a cached source and updated on an interval. We may limit this request in the future to a lower request per a second if needed.",
+        "parameters": [
+          {
+            "name": "uniqueId",
+            "in": "path",
+            "description": "Unique ID for a Message Campaign",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventType",
+            "in": "path",
+            "description": "Event Types (delivered, open,click,bounce,spam,unsubscribe)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lastEvaluatedKey",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenEventListResponseContainer"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenEventListResponseContainer"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenEventListResponseContainer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/contribution/{id}": {
+      "get": {
+        "tags": [
+          "Contribution"
+        ],
+        "summary": "Retrieve a Contribution Record",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Contribution ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Contribution"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Contribution"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Contribution"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/contribution/search": {
+      "post": {
+        "tags": [
+          "Contribution"
+        ],
+        "summary": "Search or List Contribution Records.",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchParameters"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchParameters"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchParameters"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchContribution"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchContribution"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchContribution"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/contribution": {
+      "post": {
+        "tags": [
+          "Contribution"
+        ],
+        "summary": "Creates a new contribution and adds it to the processing queue.",
+        "description": "A ID will be returned that can be used to track the contribution status once processed. All new donors will be deduplicated against existing records. If a donor is not found, a new record will be created.",
+        "requestBody": {
+          "description": "The contribution data",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "ContributionRequest",
+                "description": "Model for accepting new contribution requests",
+                "example": {
+                  "donorEmail": "donor@campaigndeputy.test",
+                  "receiptDate": "2025-05-31",
+                  "createdAt": "2025-05-31T19:36:56.143Z",
+                  "type": "check",
+                  "source": "EM_20204_05",
+                  "recurringPeriod": "once",
+                  "amount": 20.23,
+                  "isInKind": false,
+                  "donorName": {
+                    "firstName": "Alex",
+                    "lastName": "Doe"
+                  },
+                  "address": {
+                    "street1": "123 Main St",
+                    "city": "Anytown",
+                    "state": "KY",
+                    "zipCode": "12345"
+                  },
+                  "vendorFormId": "campaign-name-1",
+                  "vendorSourceIdentifier": "019727e5-1b29-7966-9a8a-949c890842e2",
+                  "vendorSourceURI": "https://portal.mycampaign.test/contribution/019727e5-1b29-7966-9a8a-949c890842e2",
+                  "vendorLineItemId": "d5d245c7a393",
+                  "customFields": {
+                    "utm_campaign": "txt_2025",
+                    "batch_id": "batch-12345"
+                  }
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "ContributionRequest",
+                "description": "Model for accepting new contribution requests",
+                "example": {
+                  "donorEmail": "donor@campaigndeputy.test",
+                  "receiptDate": "2025-05-31",
+                  "createdAt": "2025-05-31T19:36:56.143Z",
+                  "type": "check",
+                  "source": "EM_20204_05",
+                  "recurringPeriod": "once",
+                  "amount": 20.23,
+                  "isInKind": false,
+                  "donorName": {
+                    "firstName": "Alex",
+                    "lastName": "Doe"
+                  },
+                  "address": {
+                    "street1": "123 Main St",
+                    "city": "Anytown",
+                    "state": "KY",
+                    "zipCode": "12345"
+                  },
+                  "vendorFormId": "campaign-name-1",
+                  "vendorSourceIdentifier": "019727e5-1b29-7966-9a8a-949c890842e2",
+                  "vendorSourceURI": "https://portal.mycampaign.test/contribution/019727e5-1b29-7966-9a8a-949c890842e2",
+                  "vendorLineItemId": "d5d245c7a393",
+                  "customFields": {
+                    "utm_campaign": "txt_2025",
+                    "batch_id": "batch-12345"
+                  }
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "ContributionRequest",
+                "description": "Model for accepting new contribution requests",
+                "example": {
+                  "donorEmail": "donor@campaigndeputy.test",
+                  "receiptDate": "2025-05-31",
+                  "createdAt": "2025-05-31T19:36:56.143Z",
+                  "type": "check",
+                  "source": "EM_20204_05",
+                  "recurringPeriod": "once",
+                  "amount": 20.23,
+                  "isInKind": false,
+                  "donorName": {
+                    "firstName": "Alex",
+                    "lastName": "Doe"
+                  },
+                  "address": {
+                    "street1": "123 Main St",
+                    "city": "Anytown",
+                    "state": "KY",
+                    "zipCode": "12345"
+                  },
+                  "vendorFormId": "campaign-name-1",
+                  "vendorSourceIdentifier": "019727e5-1b29-7966-9a8a-949c890842e2",
+                  "vendorSourceURI": "https://portal.mycampaign.test/contribution/019727e5-1b29-7966-9a8a-949c890842e2",
+                  "vendorLineItemId": "d5d245c7a393",
+                  "customFields": {
+                    "utm_campaign": "txt_2025",
+                    "batch_id": "batch-12345"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemResponseContainer"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemResponseContainer"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemResponseContainer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/v1/forms/{id}/responses": {
+      "get": {
+        "tags": [
+          "Form"
+        ],
+        "summary": "Returns the responses on a form.",
+        "description": "This may return cached results and/or results could be delayed",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Form Id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "lastEvaluatedKey",
+            "in": "query",
+            "description": "Last key pulled Page Number",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Page Size, default is 25",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionListResponseContainer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/forms": {
+      "get": {
+        "tags": [
+          "Form"
+        ],
+        "summary": "Returns the active Forms on the account.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Limits the forms returned, default is 100",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormPagination"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/forms/{id}": {
+      "post": {
+        "tags": [
+          "Form"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submission"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submission"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/v1/lists": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Returns  a list of all Lists objects from the account.",
+        "description": "You can filter on which type of lists by using the listType field.",
+        "parameters": [
+          {
+            "name": "listType",
+            "in": "query",
+            "description": "List types include, callsheet, email, list and segment.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lastEvaluatedKey",
+            "in": "query",
+            "description": "Last key pulled Page Number",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Page Size, default is 25, max 100",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDetailListResponseContainer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/lists/{listId}": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Returns  a list of all Lists objects from the account.",
+        "description": "You can filter on which type of lists by using the listType field.",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "List Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lastEvaluatedKey",
+            "in": "query",
+            "description": "Last key pulled Page Number",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Page Size, default is 25, max 100",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListEntityListResponseContainer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/peoples": {
+      "get": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Retrieve person records",
+        "parameters": [
+          {
+            "name": "lastEvaluatedKey",
+            "in": "query",
+            "description": "Used for paging. Null if you want the first page, and the key is provided to move to the next page.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortKey",
+            "in": "query",
+            "description": "Unused, currently defaulted to last updated",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonListResponseContainer"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonListResponseContainer"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonListResponseContainer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/people/{id}": {
+      "get": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Retrieve a Person Record",
+        "description": "Legacy ID will be removed in the future. Most API interactions used the new ID method.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Format should look similar to '1rzpcWpyE8R5cuOj8hPnetc19IC'",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Comma separated list of additional fields. [contributions,phones,notes]",
+            "schema": {
+              "type": "string"
+            },
+            "example": "phones,notes"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonItemResponseContainer"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonItemResponseContainer"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonItemResponseContainer"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Delete a Person record.",
+        "description": "If the record is tied to other entities it cannot be deleted.  Check the errors collection for more details.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Person"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Person"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Person"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/v1/people": {
+      "put": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Add a Person record, does not attempt to match to an existing record.",
+        "description": "A person ID will be returned. This ID might not be available immediately as we process the record. Some fields may have data truncated if they exceed vary large lengths. Any tag or custom field that can't be added will be displayed in the Messages property.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonCreate"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonCreate"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Person"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Person"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Person"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Add or Update an existing Person record.",
+        "description": "This method will add or update an existing record based on our matching rules. If not enough unique identifiers are provided, Name, Email, Phone, Address, Occupation, Employer, we will default to creating a new record.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonCreateMatchRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonCreateMatchRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonCreateMatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonCreateMatchResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonCreateMatchResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonCreateMatchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/v1/people/{personId}/callresult": {
+      "put": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Add Person Contacted event to their profile.",
+        "description": "Duration is the time of the call in seconds.",
+        "parameters": [
+          {
+            "name": "personId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneContactedModel"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneContactedModel"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneContactedModel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Person"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Person"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Person"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/v1/people/custom-fields": {
+      "get": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Retrieve custom fields available to a person record.",
+        "description": "api_id should be used to reference the field in operations.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldListResponseContainer"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldListResponseContainer"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomFieldListResponseContainer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tags": {
+      "get": {
+        "tags": [
+          "Tag"
+        ],
+        "summary": "Retrieve tag records, defaults to the first 10",
+        "parameters": [
+          {
+            "name": "lastEvaluatedKey",
+            "in": "query",
+            "description": "Used for paging. Null if you want the first page, and the key is provided to move to the next page.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of tags to return per page. Defaults to 10, maximum of 1000.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagListResponseContainer"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagListResponseContainer"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagListResponseContainer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/v1/tag": {
+      "put": {
+        "tags": [
+          "Tag"
+        ],
+        "summary": "Add a Person record. A person ID will be returned. This ID might not be available immediately as we process the record. Some fields may have data truncated if they exceed vary large lengths. Any tag or custom field that can't be added will be displayed in the Messages property.",
+        "description": "",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagCreate"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagCreate"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Person"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Person"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Person"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/v1/tasks": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "assignedUser",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "completed",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskPagination"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskPagination"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskPagination"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Add a Person record.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/v1/tasks/{id}": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Retrieve a Person Record",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Delete a Person record. If the record is tied to other entities it cannot be deleted.  Check the errors collection for more details.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Task"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Task"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Task"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Address": {
+        "type": "object",
+        "properties": {
+          "deliveryLine1": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveryLine2": {
+            "type": "string",
+            "nullable": true
+          },
+          "stateProvince": {
+            "type": "string",
+            "nullable": true
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CampaignDetailItem": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "mainTemplate": {
+            "$ref": "#/components/schemas/CampaignTemplateDetails"
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampaignTemplateDetails"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CampaignDetailItemItemResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CampaignDetailItem"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CampaignEmailSentStatistics": {
+        "type": "object",
+        "properties": {
+          "delivered": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalOpens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalUniqueOpens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalClicks": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalUniqueClicks": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unsubscribe": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "bounced": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "spamReport": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CampaignEmailSentStatisticsItemResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CampaignEmailSentStatistics"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CampaignListItem": {
+        "type": "object",
+        "properties": {
+          "campaignId": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "sentOnUTC": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true
+          },
+          "lastUpdatedOnUTC": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true
+          },
+          "createdOnUTC": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CampaignListItemListResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampaignListItem"
+            },
+            "nullable": true
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ListResponseMetadata"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CampaignTemplateDetails": {
+        "type": "object",
+        "properties": {
+          "subjectLine": {
+            "type": "string",
+            "nullable": true
+          },
+          "fromAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "fromName": {
+            "type": "string",
+            "nullable": true
+          },
+          "htmlTemplate": {
+            "type": "string",
+            "nullable": true
+          },
+          "textTemplate": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContactFundraisingDetail": {
+        "type": "object",
+        "properties": {
+          "askToGive": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "askToRaise": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Contribution": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "receiptDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "person": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "inKindDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "attributionId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "eventId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true,
+            "readOnly": true
+          },
+          "thankYouNoteSent": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "sourceCode": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContributionResponse": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "Unique identifier for the contribution request",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of the contribution submission",
+            "nullable": true
+          },
+          "receivedAtUtc": {
+            "type": "string",
+            "description": "Timestamp when the contribution was received",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response model for contribution submissions"
+      },
+      "CustomField": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "api_id": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "apiId": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "fieldType": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CustomFieldListResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomField"
+            },
+            "nullable": true
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ListResponseMetadata"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Form": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FormPagination": {
+        "type": "object",
+        "properties": {
+          "hasMore": {
+            "type": "boolean"
+          },
+          "nextKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Form"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "JsonNode": {
+        "type": "object",
+        "properties": {
+          "options": {
+            "$ref": "#/components/schemas/JsonNodeOptions"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/JsonNode"
+          },
+          "root": {
+            "$ref": "#/components/schemas/JsonNode"
+          }
+        },
+        "additionalProperties": false
+      },
+      "JsonNodeOptions": {
+        "type": "object",
+        "properties": {
+          "propertyNameCaseInsensitive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ListDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "listType": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ListDetailListResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListDetail"
+            },
+            "nullable": true
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ListResponseMetadata"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ListEntity": {
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "string",
+            "nullable": true
+          },
+          "organizationId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ListEntityListResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListEntity"
+            },
+            "nullable": true
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ListResponseMetadata"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ListResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "lastEvaluatedKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalRecords": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Name": {
+        "type": "object",
+        "properties": {
+          "givenName": {
+            "type": "string",
+            "nullable": true
+          },
+          "familyName": {
+            "type": "string",
+            "nullable": true
+          },
+          "suffix": {
+            "type": "string",
+            "nullable": true
+          },
+          "prefix": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Note": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdOnUTC": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OpenEvent": {
+        "type": "object",
+        "properties": {
+          "uniqueId": {
+            "type": "string",
+            "nullable": true
+          },
+          "timeStampUTC": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "emailAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "eventType": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "userAgentFamily": {
+            "type": "string",
+            "nullable": true
+          },
+          "isPrefetched": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isProxy": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "OpenEventListResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpenEvent"
+            },
+            "nullable": true
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ListResponseMetadata"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Person": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "primaryEmailAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "primaryPhone": {
+            "maxLength": 25,
+            "type": "string",
+            "nullable": true
+          },
+          "occupation": {
+            "type": "string",
+            "nullable": true
+          },
+          "employer": {
+            "type": "string",
+            "nullable": true
+          },
+          "primaryAddress": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "createOnUTC": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "originSourceCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "legacyId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "contributions": {
+            "type": "array",
+            "items": {
+              "type": "PeopleContribution",
+              "example": {
+                "receiptDate": "2017-06-18",
+                "amount": 20.23,
+                "cycle": 2018,
+                "isInKind": false
+              }
+            },
+            "nullable": true
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Note"
+            },
+            "nullable": true
+          },
+          "phones": {
+            "type": "array",
+            "items": {
+              "type": "PeoplePhone",
+              "example": {
+                "phoneId": "FL130E",
+                "number": "2029150500",
+                "phoneType": "cell"
+              }
+            },
+            "nullable": true
+          },
+          "fundraising": {
+            "$ref": "#/components/schemas/ContactFundraisingDetail"
+          },
+          "custom_fields": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonNode"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonCreate": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "primaryEmailAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "primaryPhone": {
+            "maxLength": 25,
+            "type": "string",
+            "description": "Primary phone number for the person, max length of 25 characters",
+            "nullable": true
+          },
+          "additionalPhones": {
+            "type": "array",
+            "items": {
+              "type": "PeoplePhone",
+              "example": {
+                "phoneId": "FL130E",
+                "number": "2029150500",
+                "phoneType": "cell"
+              }
+            },
+            "description": "Additional phone numbers for the person, can provide multiple phone numbers, and different types.",
+            "nullable": true
+          },
+          "occupation": {
+            "type": "string",
+            "nullable": true
+          },
+          "employer": {
+            "type": "string",
+            "nullable": true
+          },
+          "primaryAddress": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "originSourceCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceIP": {
+            "type": "string",
+            "description": "If this is response to a form or action, pass in the IP to help us track sign ups and opt-ins",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags started with \"t_\" will be matched to Campaign Deputy tags.",
+            "nullable": true
+          },
+          "customFields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonCreateMatchRequest": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/PersonWithPhonesTags"
+          },
+          "options": {
+            "$ref": "#/components/schemas/PersonCreateRequestOptions"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonCreateMatchResponse": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "receivedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonCreateRequestOptions": {
+        "type": "object",
+        "properties": {
+          "matchOnEmail": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "autoCreateTags": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "autoCreateLists": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonItemResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Person"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonListResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            },
+            "nullable": true
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ListResponseMetadata"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonWithPhonesTags": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "primaryEmailAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "primaryPhone": {
+            "maxLength": 25,
+            "type": "string",
+            "nullable": true
+          },
+          "occupation": {
+            "type": "string",
+            "nullable": true
+          },
+          "employer": {
+            "type": "string",
+            "nullable": true
+          },
+          "primaryAddress": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "createOnUTC": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "originSourceCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "legacyId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "fundraising": {
+            "$ref": "#/components/schemas/ContactFundraisingDetail"
+          },
+          "phones": {
+            "type": "array",
+            "items": {
+              "type": "PeoplePhone",
+              "example": {
+                "phoneId": "FL130E",
+                "number": "2029150500",
+                "phoneType": "cell"
+              }
+            },
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "lists": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PhoneContactedModel": {
+        "type": "object",
+        "properties": {
+          "contactedDate": {
+            "type": "string",
+            "example": "2017-06-18"
+          },
+          "duration": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "callResult": {
+            "type": "string",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "callBackDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "2017-06-18"
+          },
+          "pledgedToGive": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "pledgedToRaise": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProblemResponseContainer": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": {}
+      },
+      "SearchContribution": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "receiptDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SearchParameters": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "paginationKey": {
+            "type": "string",
+            "description": "If blank, will default to the first page",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Submission": {
+        "required": [
+          "formId"
+        ],
+        "type": "object",
+        "properties": {
+          "formId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "submissionIp": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "createdDateUTC": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SubmissionListResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Submission"
+            },
+            "nullable": true
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ListResponseMetadata"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Tag": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "tagName": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TagCreate": {
+        "type": "object",
+        "properties": {
+          "tagName": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TagListResponseContainer": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            },
+            "nullable": true
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ListResponseMetadata"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TaskPagination": {
+        "type": "object",
+        "properties": {
+          "hasMore": {
+            "type": "boolean"
+          },
+          "nextKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "apiKey",
+        "description": "JWT Authorization header using the Bearer scheme. \r\n\r\n Enter 'Bearer' [space] and then your token in the text input below.\r\n\r\nExample: \"Bearer 12345abcdef\"",
+        "name": "Authorization",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ]
+}
